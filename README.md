@@ -88,26 +88,21 @@ commonplace/
 # 1. Install uv (once, globally)
 pip install uv
 
-# 2. Create virtual environment
-uv venv .venv
+# 2. Initialise the project (run once in project root)
+uv init
 
-# 3. Activate
-source .venv/bin/activate        # macOS/Linux
-.venv\Scripts\activate           # Windows
+# 3. Add all dependencies
+uv add docling sentence-transformers chromadb sqlalchemy \
+       fastapi uvicorn streamlit anthropic python-dotenv \
+       pymupdf pytest rich
 
-# 4. Install dependencies
-uv pip install -r requirements.txt
-```
-
-### 2. Install dependencies
-
-```bash
-pip install -r requirements.txt
+# 4. Install + create .venv in one step
+uv sync
 ```
 
 > First run takes 5–10 minutes — sentence-transformers downloads the embedding model (~90 MB) to `~/.cache/huggingface/`.
 
-### 3. Configure API key
+### 2. Configure API key
 
 ```bash
 cp .env.example .env
@@ -115,14 +110,14 @@ cp .env.example .env
 # ANTHROPIC_API_KEY=sk-ant-...
 ```
 
-### 4. Initialise the database
+### 3. Initialise the database
 
 ```bash
 python backend/storage/database.py
 # Creates data/db/papers.db with all tables
 ```
 
-### 5. Verify setup
+### 4. Verify setup
 
 ```bash
 python -c "import docling; import chromadb; import sentence_transformers; import anthropic; print('All OK')"
