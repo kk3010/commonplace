@@ -85,10 +85,18 @@ commonplace/
 ### 1. Clone and create environment
 
 ```bash
-git clone <repo-url>
-cd commonplace
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+# 1. Install uv (once, globally)
+pip install uv
+
+# 2. Create virtual environment
+uv venv .venv
+
+# 3. Activate
+source .venv/bin/activate        # macOS/Linux
+.venv\Scripts\activate           # Windows
+
+# 4. Install dependencies
+uv pip install -r requirements.txt
 ```
 
 ### 2. Install dependencies
