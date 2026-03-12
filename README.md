@@ -20,36 +20,40 @@ Over time this builds a searchable, topic-organised knowledge base that exports 
 8. Export all entries under a topic as a structured `.md` file
 
 ## Output Format
+
 ```md
 # [Topic Title]
 
 ## [Author, Year — Paper Title]
+
 > "Exact passage from paper, p.X"
 
-*Thought: [your personal annotation]*
+_Thought: [your personal annotation]_
 
 ---
 
 ## References
+
 - Vaswani, A., et al. (2017). Attention is all you need. NeurIPS.
 ```
 
 ## Tech Stack
 
-| Layer | Tool |
-|---|---|
-| PDF Extraction | Docling |
-| Embeddings | sentence-transformers (`all-MiniLM-L6-v2`) |
-| Vector Store | ChromaDB (local) |
-| Metadata + Quotes | SQLite via SQLAlchemy |
-| LLM | Claude API (`claude-sonnet-4-6`) |
-| Backend | FastAPI |
-| Frontend | Streamlit |
-| Output | Markdown (`.md`) |
+| Layer             | Tool                                       |
+| ----------------- | ------------------------------------------ |
+| PDF Extraction    | Docling                                    |
+| Embeddings        | sentence-transformers (`all-MiniLM-L6-v2`) |
+| Vector Store      | ChromaDB (local)                           |
+| Metadata + Quotes | SQLite via SQLAlchemy                      |
+| LLM               | Claude API (`claude-sonnet-4-6`)           |
+| Backend           | FastAPI                                    |
+| Frontend          | Streamlit                                  |
+| Output            | Markdown (`.md`)                           |
 
 ## Project Structure
+
 ```
-ai-paper-manager/
+commonplace/
 ├── backend/
 │   ├── ingestion/
 │   │   ├── extractor.py       # Docling extraction
@@ -79,14 +83,16 @@ ai-paper-manager/
 ## Setup
 
 ### 1. Clone and create environment
+
 ```bash
 git clone <repo-url>
-cd ai-paper-manager
+cd commonplace
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 ```
 
 ### 2. Install dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
@@ -94,6 +100,7 @@ pip install -r requirements.txt
 > First run takes 5–10 minutes — sentence-transformers downloads the embedding model (~90 MB) to `~/.cache/huggingface/`.
 
 ### 3. Configure API key
+
 ```bash
 cp .env.example .env
 # Add your Anthropic API key to .env:
@@ -101,22 +108,26 @@ cp .env.example .env
 ```
 
 ### 4. Initialise the database
+
 ```bash
 python backend/storage/database.py
 # Creates data/db/papers.db with all tables
 ```
 
 ### 5. Verify setup
+
 ```bash
 python -c "import docling; import chromadb; import sentence_transformers; import anthropic; print('All OK')"
 ```
 
 ## Running the Ingest Pipeline
+
 ```bash
 python backend/ingestion/run_ingest.py --pdf data/pdfs/your_paper.pdf
 ```
 
 Expected output:
+
 ```
 ✓ Extracted 42 sections, 8432 tokens
 ✓ Created 31 chunks with page metadata
@@ -128,10 +139,10 @@ Running acceptance test query: "attention mechanism focus on relevant parts"
 ```
 
 ## Running the UI
+
 ```bash
 streamlit run frontend/app.py
 ```
-
 
 ## Requirements
 
